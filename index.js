@@ -1,13 +1,13 @@
 const express = require(`express`);
 const app = express();
-const PORT = 3000;
+const PORT = 3500;
 
 //Ruta 1
 app.get("/", (req, res) => {
-    res.send(`
+  res.send(`
     <html>
     <head>
-      <title>Mi Sitio Web</title>
+      <title>Evaluacion Express</title>
       <style>
         body { 
           font-family: Arial, sans-serif; 
@@ -40,33 +40,32 @@ app.get("/", (req, res) => {
       </style>
     </head>
     <body>
-      <nav>
-        <a href="/">Inicio</a>
-        <a href="/services">Servicios</a>
-        <a href="/team">Equipo</a>
-        <a href="/api/info">API Info</a>
+      
+      <h1>Hector Santizo</h1>
+      <p>Esta es mi evaluación de Express.js</p><hr>
+      <h3>Menu de navegacion</h3>
+        <nav>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/MisCursos">Mis Cursos</a></li>
+          <li><a href="/CursosMiPerfil">Cursos Mi Perfil</a></li>
+          <li><a href="/perfilApiDatos">perfil Api Datos</a></li>
+          <li><a href="/Api">Api</a></li>
+          <li><a href="/Datos">Datos</a></li>
+        </ul>
       </nav>
-      <h1>Bienvenido a Mi Sitio Web</h1>
-      <div class="card">
-        <h3>Ejercicio 4: Múltiples rutas</h3>
-        <p>Este servidor tiene varias rutas. Usa la navegación de arriba para explorar.</p>
-      </div>
-      <div class="card">
-        <h3>Dato</h3>
-        <p>Este servidor se reinicia automáticamente gracias a <strong>nodemon</strong>.</p>
-        <p>¡Prueba a cambiar este texto, guarda el archivo y recarga el navegador!</p>
-      </div>
+      
     </body>
     </html>
   `);
 });
 //Ruta2
 
-app.get("/services", (req, res) => {
-    res.send(`
+app.get("/MisCursos", (req, res) => {
+  res.send(`
     <html>
     <head>
-      <title>Servicios</title>
+      <title>Cursos</title>
       <style>
         body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; background: #1a1a2e; color: #e0e0e0; }
         h1 { color: #00d4ff; }
@@ -76,24 +75,28 @@ app.get("/services", (req, res) => {
       </style>
     </head>
     <body>
-      <nav>
-        <a href="/">Inicio</a>
-        <a href="/services">Servicios</a>
-        <a href="/team">Equipo</a>
-        <a href="/api/info">API Info</a>
+       <nav>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/MisCursos">Mis Cursos</a></li>
+          <li><a href="/CursosMiPerfil">Cursos Mi Perfil</a></li>
+          <li><a href="/perfilApiDatos">perfil Api Datos</a></li>
+          <li><a href="/Api">Api</a></li>
+          <li><a href="/Datos">Datos</a></li>
+        </ul>
       </nav>
-      <h1>Nuestros Servicios</h1>
+      <h1>Mis Cursos</h1>
       <div class="service">
-        <h3>Desarrollo Web</h3>
-        <p>Creamos sitios web modernos con las últimas tecnologías.</p>
+        <h3>Laboratorio II</h3>
+        <p>El Mejor Curso</p>
       </div>
       <div class="service">
-        <h3>Aplicaciones Moviles</h3>
-        <p>Apps nativas y multiplataforma para iOS y Android.</p>
+        <h3>Produccion de Contenidos Digitales</h3>
+        <p>Instalacion de redes</p>
       </div>
       <div class="service">
-        <h3>APIs REST</h3>
-        <p>Backends robustos con Node.js y Express.</p>
+        <h3>Mantenimiento y Reparacion</h3>
+        <p>Mantenimineto Preventivo y Correctivo</p>
       </div>
     </body>
     </html>
@@ -101,11 +104,11 @@ app.get("/services", (req, res) => {
 });
 
 //Ruta3
-app.get("/team", (req, res) => {
-    res.send(`
+app.get("/CursosMiPerfil", (req, res) => {
+  res.send(`
     <html>
     <head>
-      <title>Equipo</title>
+      <title>Mi Pefil</title>
       <style>
         body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; background: #1a1a2e; color: #e0e0e0; }
         h1 { color: #00d4ff; }
@@ -116,32 +119,36 @@ app.get("/team", (req, res) => {
       </style>
     </head>
     <body>
-      <nav>
-        <a href="/">Inicio</a>
-        <a href="/services">Servicios</a>
-        <a href="/team">Equipo</a>
-        <a href="/api/info">API Info</a>
+       <nav>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/MisCursos">Mis Cursos</a></li>
+          <li><a href="/CursosMiPerfil">Cursos Mi Perfil</a></li>
+          <li><a href="/perfilApiDatos">perfil Api Datos</a></li>
+          <li><a href="/Api">Api</a></li>
+          <li><a href="/Datos">Datos</a></li>
+        </ul>
       </nav>
-      <h1>Nuestro Equipo</h1>
+      <h1>Mi perfil</h1>
       <div class="member">
-        <span class="avatar">JR</span>
+        <span class="avatar">HS</span>
         <div>
-          <h3>José Román</h3>
-          <p>Full Stack Developer — Node.js, Express, React</p>
+          <h3>Nombre:</h3>
+          <p>Hector Joel Santizo Tucubal</p>
         </div>
       </div>
       <div class="member">
-        <span class="avatar">AG</span>
+        <span class="avatar">GR</span>
         <div>
-          <h3>Ana García</h3>
-          <p>UX/UI Designer — Figma, CSS, Animaciones</p>
+          <h3>Grado:</h3>
+          <p>Quinto Bachillerato en Computacion</p>
         </div>
       </div>
       <div class="member">
-        <span class="avatar">CL</span>
+        <span class="avatar">PS</span>
         <div>
-          <h3>Carlos López</h3>
-          <p>Backend Engineer — Bases de datos, DevOps</p>
+          <h3>Pasatiempo:</h3>
+          <p>No hacer nada</p>
         </div>
       </div>
     </body>
@@ -150,17 +157,19 @@ app.get("/team", (req, res) => {
 });
 
 //ruta4
-app.get("/api/info", (req, res) => {
-    res.json({
-        nombre: "API con express",
-        desarrollador: "JR",
-        estudios: "computacion"
-    })
+app.get("/Datos", (req, res) => {
+  res.json({
+    nombre: "Nombre del alumno",
+    grado: "5to. Computación",
+    establecimiento: "Liceo Tecpán",
+    cursoFavorito: "El curso favorito del alumno",
+    anio: 2026
+  })
 })
 
 //ruta 5- pagina no encontrada
 app.use((req, res) => {
-    res.status(404).send(`
+  res.status(404).send(`
     <html>
     <head>
       <title>404 - No encontrado</title>
@@ -187,16 +196,15 @@ app.use((req, res) => {
   `);
 });
 
-
-
-
-
-
-
-
-
-
 app.listen(PORT, () => {
-    console.log(`http://localhost:${PORT}`);
-
+  console.log(`servidor corriendo en: http://localhost:${PORT}`);
 })
+
+
+
+
+
+/*¿Cuál es la diferencia entre res.send() y res.json()? ¿Cuándo se usa cada uno?
+res.send manda el tipo de datos que se le da y res.json convierte los datos a un array
+
+*/ 
